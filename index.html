@@ -52,10 +52,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;lin
 /* ---------- nav ---------- */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.solid{background:#0b0b0cd9;backdrop-filter:blur(14px);border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:96px}
 .brand{display:flex;align-items:center;gap:.8rem}
-.brand img{width:52px;height:52px;object-fit:contain}
-.brand b{font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:.04em;line-height:1}
+.brand img{width:76px;height:76px;object-fit:contain}
+.brand b{font-family:var(--display);font-weight:400;font-size:1.75rem;letter-spacing:.04em;line-height:1}
 .links{display:flex;gap:2.4rem;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 .links a{opacity:.8;transition:.2s}.links a:hover{opacity:1;color:var(--sun2)}
 .nav .btn{padding:.8rem 1.3rem;font-size:.75rem}
@@ -99,7 +99,7 @@ section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
 .vid-frame video{width:100%;height:100%;object-fit:cover}
 .spin{position:absolute;left:-58px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 10px 40px #000a}
 .spin svg{position:absolute;inset:0;animation:spin 18s linear infinite}
-.spin img{width:62px}
+.spin img{width:84px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- setups ---------- */
@@ -121,9 +121,21 @@ section{padding:clamp(5rem,11vw,9rem) 0;position:relative}
 .card .go{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sun2)}
 .card .go svg{width:16px;transition:transform .25s}.card:hover .go svg{transform:translateX(5px)}
 
+/* ---------- kit ---------- */
+.kit{background:var(--dusk);padding-top:0}
+.kit-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1.2rem}
+.kit figure{position:relative;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;isolation:isolate}
+.kit figure:first-child{aspect-ratio:auto}
+.kit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.kit figure:hover img{transform:scale(1.05)}
+.kit figure::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 50%,#000c 100%)}
+.kit figcaption{position:absolute;left:1.5rem;right:1.5rem;bottom:1.3rem}
+.kit figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;letter-spacing:.02em}
+.kit figcaption small{color:#e6e0d4;font-size:.9rem}
+
 /* ---------- band ---------- */
 .band{min-height:78vh;display:grid;place-items:center;text-align:center;isolation:isolate;overflow:hidden}
-.band-bg{position:absolute;inset:-12% 0;z-index:-2;background:url(img/camp-trees.webp) center 40%/cover}
+.band-bg{position:absolute;inset:-12% 0;z-index:-2;background:url(img/camp-wide.webp) center 55%/cover}
 .band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0006,#000c 80%)}
 .band h2{font-size:clamp(3rem,7vw,6.6rem);max-width:15ch;margin:1.2rem auto 0}
 
@@ -175,7 +187,7 @@ footer{padding:4rem 0 2rem;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-bg img,.ticker-track,.spin svg{animation:none}}
 
 @media (max-width:980px){
-  .links{position:fixed;inset:84px 0 auto;flex-direction:column;gap:0;align-items:center;background:var(--ink);border-bottom:1px solid var(--line);padding:1rem 0 1.6rem;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s;box-shadow:0 30px 50px #000a}
+  .links{position:fixed;inset:96px 0 auto;flex-direction:column;gap:0;align-items:center;background:var(--ink);border-bottom:1px solid var(--line);padding:1rem 0 1.6rem;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s;box-shadow:0 30px 50px #000a}
   .links.open{opacity:1;visibility:visible;transform:none}
   .links a{padding:1rem 0;font-size:.95rem}
   .burger{display:block}
@@ -186,10 +198,11 @@ footer{padding:4rem 0 2rem;overflow:hidden}
   .cards{grid-template-columns:1fr 1fr}
   .cards .card:last-child{grid-column:span 2;aspect-ratio:16/10}
   .steps{grid-template-columns:1fr 1fr;row-gap:2.6rem}
+  .kit-grid{grid-template-columns:1fr 1fr}.kit figure:first-child{grid-column:span 2;aspect-ratio:16/10}
 }
 @media (max-width:640px){
-  .nav{height:72px}.links{inset:72px 0 auto}
-  .brand img{width:44px;height:44px}.brand b{font-size:1.3rem}
+  .nav{height:80px}.links{inset:80px 0 auto}
+  .brand img{width:60px;height:60px}.brand b{font-size:1.45rem}
   .hero{justify-content:flex-end;min-height:0;height:auto;padding-top:min(100vw,470px)}
   .hero-bg{bottom:auto;height:calc(min(100vw,470px) + 120px)}
   .hero-bg img{object-position:50% 50%;animation:none}
@@ -206,9 +219,10 @@ footer{padding:4rem 0 2rem;overflow:hidden}
   .cards .card:last-child{grid-column:auto;aspect-ratio:4/5}
   .card{aspect-ratio:4/5}
   .steps{grid-template-columns:1fr}
+  .kit-grid{grid-template-columns:1fr}.kit figure:first-child{grid-column:auto;aspect-ratio:3/2}
   .step .n{font-size:4.2rem}
   form{grid-template-columns:1fr}
-  .spin{left:auto;right:-14px;bottom:-34px;width:118px;height:118px}.spin img{width:48px}
+  .spin{left:auto;right:-14px;bottom:-34px;width:118px;height:118px}.spin img{width:64px}
   .foot{justify-content:center;text-align:center}
 }
 </style>
@@ -217,7 +231,7 @@ footer{padding:4rem 0 2rem;overflow:hidden}
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="brand" aria-label="MY BUL home"><img src="img/logo-white.png" alt="" width="52" height="52"><b>MY BUL</b></a>
+    <a href="#top" class="brand" aria-label="MY BUL home"><img src="img/logo-white.png" alt="" width="76" height="76"><b>MY BUL</b></a>
     <nav class="links" id="links">
       <a href="#about">About</a>
       <a href="#setups">Setups</a>
@@ -234,7 +248,7 @@ footer{padding:4rem 0 2rem;overflow:hidden}
   <div class="hero-bg"><picture>
     <source media="(max-width:640px)" srcset="img/hero-sm.webp">
     <source media="(max-width:1400px)" srcset="img/hero-md.webp">
-    <img src="img/hero.webp" alt="MY BUL bakkie with rooftop tent and awning set up in the bushveld at sunset" fetchpriority="high">
+    <img src="img/hero.webp" alt="MY BUL Hilux with rooftop tent and 270° awning set up in the bushveld at sunset" fetchpriority="high">
   </picture></div>
   <div class="wrap hero-inner">
     <h1>Pitch camp<br><span class="hl">anywhere.</span></h1>
@@ -266,8 +280,8 @@ footer{padding:4rem 0 2rem;overflow:hidden}
     </div>
     <div class="vid reveal d2">
       <div class="vid-frame">
-        <video muted loop playsinline preload="none" poster="img/aerial-poster.jpg" data-lazy aria-label="Drone view of a MY BUL setup in camp">
-          <source src="video/aerial.mp4" type="video/mp4">
+        <video muted loop playsinline preload="none" poster="img/walkaround-poster.jpg" data-lazy aria-label="Walk-around of a MY BUL setup: rooftop tent, ladder and awning">
+          <source src="video/walkaround.mp4" type="video/mp4">
         </video>
       </div>
       <div class="spin" aria-hidden="true">
@@ -286,14 +300,14 @@ footer{padding:4rem 0 2rem;overflow:hidden}
     </div>
     <div class="cards">
       <a href="#contact" class="card reveal" data-setup="Rooftop tent &amp; awning">
-        <img src="img/awning.webp" alt="White bakkie with a black side awning deployed" loading="lazy">
+        <img src="img/tent-logo.webp" alt="MY BUL rooftop tent open on a white bakkie at sunset" loading="lazy">
         <span class="num">01</span>
         <h3>Tent &amp; awning</h3>
         <p>Rooftop tent and full side awning. Sleep off the ground and keep camp in the shade.</p>
         <span class="go">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <a href="#contact" class="card reveal d1" data-setup="Fully kitted bakkie">
-        <img src="img/dusk.webp" alt="MY BUL bakkie with rooftop tent at dusk" loading="lazy" style="object-position:62% 50%">
+        <img src="img/side-sunset.webp" alt="Fully kitted MY BUL Hilux with rooftop tent and awning" loading="lazy" style="object-position:42% 50%">
         <span class="num">02</span>
         <h3>Kitted bakkie</h3>
         <p>A bakkie with rooftop tent, awning and recovery gear. Collect it, load up and go.</p>
@@ -306,6 +320,16 @@ footer{padding:4rem 0 2rem;overflow:hidden}
         <p>Taking friends or family? Book more than one setup and camp together.</p>
         <span class="go">Enquire <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="kit" aria-label="What comes with the setup">
+  <div class="wrap">
+    <div class="kit-grid">
+      <figure class="reveal"><img src="img/kit-tent.webp" alt="Hard-shell rooftop tent with the MY BUL logo, open on the roof rack" loading="lazy"><figcaption><b>Rooftop tent</b><small>Pops up in minutes, ladder included</small></figcaption></figure>
+      <figure class="reveal d1"><img src="img/kit-inside.webp" alt="Inside the rooftop tent: quilted lining, mattress and LED strip light" loading="lazy"><figcaption><b>Inside the tent</b><small>Mattress, insulated lining, LED light</small></figcaption></figure>
+      <figure class="reveal d2"><img src="img/kit-power.webp" alt="Power panel with USB ports and 12V sockets" loading="lazy"><figcaption><b>Power on board</b><small>USB and 12V sockets</small></figcaption></figure>
     </div>
   </div>
 </section>
@@ -368,7 +392,7 @@ footer{padding:4rem 0 2rem;overflow:hidden}
   <div class="wrap">
     <div class="big" aria-hidden="true">MY BUL</div>
     <div class="foot">
-      <a href="#top" class="brand"><img src="img/logo-white.png" alt="" width="40" height="40" style="width:40px;height:40px"><span>© <span id="yr"></span> MY BUL Overlanding Adventures</span></a>
+      <a href="#top" class="brand"><img src="img/logo-white.png" alt="" width="64" height="64" style="width:64px;height:64px"><span>© <span id="yr"></span> MY BUL Overlanding Adventures</span></a>
       <nav><a href="#about">About</a><a href="#setups">Setups</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
     </div>
   </div>
