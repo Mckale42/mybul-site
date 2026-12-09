@@ -64,11 +64,8 @@ header.solid{background:#0b0b0cd9;backdrop-filter:blur(14px);border-color:var(--
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:0}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:#14100c url(img/hero-blur.jpg) center/cover}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kb 22s ease-out both}
-@media (min-width:641px) and (min-aspect-ratio:1/1){
-  .hero-bg img{position:absolute;top:0;right:0;width:auto;max-width:none;aspect-ratio:1086/1448;transform-origin:70% 50%;-webkit-mask-image:linear-gradient(90deg,#0000 0%,#000 28%);mask-image:linear-gradient(90deg,#0000 0%,#000 28%)}
-}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 45%;animation:kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,#000a 0%,#0000 18%,#0000 50%,#0b0b0ccc 86%,var(--ink) 100%),
@@ -248,7 +245,11 @@ footer{padding:4rem 0 2rem;overflow:hidden}
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
-  <div class="hero-bg"><img src="img/hero-tall.webp" alt="MY BUL Hilux with rooftop tent and awning set up in the bushveld at sunset" fetchpriority="high"></div>
+  <div class="hero-bg"><picture>
+    <source media="(max-width:640px)" srcset="img/hero-sm.webp">
+    <source media="(max-width:1400px)" srcset="img/hero-md.webp">
+    <img src="img/hero.webp" alt="MY BUL Hilux with rooftop tent and 270° awning set up in the bushveld at sunset" fetchpriority="high">
+  </picture></div>
   <div class="wrap hero-inner">
     <h1>Pitch camp<br><span class="hl">anywhere.</span></h1>
     <div class="hero-side">
