@@ -190,9 +190,12 @@ footer{padding:4rem 0 2rem;overflow:hidden}
 @media (max-width:640px){
   .nav{height:72px}.links{inset:72px 0 auto}
   .brand img{width:44px;height:44px}.brand b{font-size:1.3rem}
-  .hero-bg{bottom:42%}
-  .hero-bg img{object-position:62% 40%}
-  .hero::after{background:linear-gradient(180deg,#0009 0%,#0000 16%,#0000 40%,#0b0b0cf5 56%,var(--ink) 58%)}
+  .hero{justify-content:flex-end;min-height:0;height:auto;padding-top:min(100vw,470px)}
+  .hero-bg{bottom:auto;height:calc(min(100vw,470px) + 120px)}
+  .hero-bg img{object-position:50% 50%;animation:none}
+  .hero::after{background:linear-gradient(180deg,#0009 0%,#0000 14%,#0000 calc(min(100vw,470px) - 60px),var(--ink) calc(min(100vw,470px) + 110px))}
+  .hero-inner{padding-top:0}
+  .hero-side .btns{flex-wrap:nowrap;gap:.55rem}.hero-side .btn{padding:.95rem 1.15rem;font-size:.74rem;letter-spacing:.12em}
   .hero-inner{padding-bottom:5.2rem;gap:1.2rem}
   .hero h1{font-size:clamp(3.6rem,19vw,5.4rem)}
   .hero-side{max-width:none}
