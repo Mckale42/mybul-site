@@ -179,6 +179,32 @@ footer{padding:4rem 0 2rem;overflow:hidden}
 .reveal.in{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
+
+/* ---------- features (field-manual diagrams) ---------- */
+.feat{background:var(--earth);padding-top:clamp(3rem,7vw,6rem)}
+.dia-row{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:center;margin-bottom:clamp(2rem,5vw,3.5rem)}
+.dia-pair{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,3.5rem)}
+.dia-row.tall{grid-template-columns:1fr;align-items:start;margin-bottom:0}
+.dia-row.tall .dia{max-width:420px}
+.dia-pair .dia-row.tall{grid-template-columns:minmax(0,430px) minmax(0,520px);justify-content:center;align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+.dia-pair .dia-row.rev .dia{order:2}
+.dia{position:relative;margin:0;border:8px solid #ece2cc;border-radius:4px;box-shadow:0 30px 60px #000b;background:#111}
+.dia img{width:100%;display:block;filter:contrast(1.06) saturate(1.06)}
+.dia-tag{position:absolute;right:.7rem;top:.7rem;font-family:var(--stencil);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;background:#0b0b0cd9;color:var(--sand);padding:.3rem .6rem;border-radius:2px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:0;background:var(--sand);color:#17130c;font-family:var(--stencil);font-size:1rem;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px #0b0b0c,0 6px 14px #000a;transition:transform .2s,background .2s;z-index:2}
+.pin::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #d8c49c88;animation:ping 2.2s infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.pin.on{background:var(--sun);transform:translate(-50%,-50%) scale(1.15)}
+.pin-label{position:absolute;z-index:3;transform:translate(22px,-50%);background:#0b0b0cee;border:1px solid var(--sun);color:#fff;font-family:var(--display);font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;padding:.35rem .7rem;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.pin-label.left{transform:translate(calc(-100% - 22px),-50%)}
+.pin-label.show{opacity:1}
+.legend{list-style:none;display:grid;gap:.55rem;counter-reset:l}
+.legend li{display:grid;grid-template-columns:34px 1fr;gap:.9rem;align-items:start;padding:.85rem .9rem;border:1px dashed #d8c49c2e;border-radius:4px;cursor:pointer;transition:background .2s,border-color .2s}
+.legend li:hover,.legend li.on{background:#d8c49c12;border-color:var(--sun);border-style:solid}
+.legend .n{width:30px;height:30px;border-radius:50%;background:var(--sand);color:#17130c;font-family:var(--stencil);display:grid;place-items:center;font-size:.9rem}
+.legend li.on .n{background:var(--sun)}
+.legend b{display:block;font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+.legend small{display:block;color:var(--muted);font-size:.88rem;margin-top:.2rem}
 /* ================= RUGGED LAYER ================= */
 :root{--earth:#16130e;--earth2:#1e1912;--sand:#d8c49c;--khaki:#8a8152;--stencil:"Saira Stencil One","Anton",sans-serif}
 body::after{opacity:.12}
@@ -237,6 +263,7 @@ form{border-radius:6px;border:1px dashed #d8c49c44;background:#d8c49c08}
   .cards .card:last-child{grid-column:span 2;aspect-ratio:16/10}
   .steps{grid-template-columns:1fr 1fr;row-gap:2.6rem}
   .kit-grid{grid-template-columns:1fr 1fr}.kit figure:first-child{grid-column:span 2;aspect-ratio:16/10}
+  .dia-row{grid-template-columns:1fr}.dia-pair{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .nav{height:80px}.links{inset:80px 0 auto}
@@ -260,6 +287,8 @@ form{border-radius:6px;border:1px dashed #d8c49c44;background:#d8c49c08}
   .card{aspect-ratio:4/5}
   .steps{grid-template-columns:1fr}
   .kit-grid{grid-template-columns:1fr}.kit figure:first-child{grid-column:auto;aspect-ratio:3/2}
+  .dia-row,.dia-pair,.dia-pair .dia-row.tall{grid-template-columns:1fr}.dia-pair .dia-row.rev .dia{order:0}.dia-pair{gap:2.6rem}.dia-row.tall .dia{max-width:none}
+  .pin{width:30px;height:30px;font-size:.9rem}.pin-label{display:none}.legend li{padding:.75rem .8rem}.legend b{font-size:1.15rem}
   .step .n{font-size:4.2rem}
   form{grid-template-columns:1fr}
   .spin{left:auto;right:-14px;bottom:-34px;width:118px;height:118px}.spin img{width:64px}
@@ -275,6 +304,7 @@ form{border-radius:6px;border:1px dashed #d8c49c44;background:#d8c49c08}
     <nav class="links" id="links">
       <a href="#about">About</a>
       <a href="#setups">Setups</a>
+      <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -366,12 +396,28 @@ form{border-radius:6px;border:1px dashed #d8c49c44;background:#d8c49c08}
   </div>
 </section>
 
-<section class="kit" aria-label="What comes with the setup">
+<section class="feat topo" id="features">
+  <div class="wm alt" aria-hidden="true">SOLAR</div>
   <div class="wrap">
-    <div class="kit-grid">
-      <figure class="reveal"><img src="img/kit-tent.webp" alt="Hard-shell rooftop tent with the MY BUL logo, open on the roof rack" loading="lazy"><figcaption><b>Rooftop tent</b><small>Pops up in minutes, ladder included</small></figcaption></figure>
-      <figure class="reveal d1"><img src="img/kit-inside.webp" alt="Inside the rooftop tent: quilted lining, mattress and LED strip light" loading="lazy"><figcaption><b>Inside the tent</b><small>Mattress, insulated lining, LED light</small></figcaption></figure>
-      <figure class="reveal d2"><img src="img/kit-power.webp" alt="Power panel with USB ports and 12V sockets" loading="lazy"><figcaption><b>Power on board</b><small>USB and 12V sockets</small></figcaption></figure>
+    <div class="head reveal">
+      <div><span class="label">Built into every tent</span><h2>Solar on the roof.<br><span class="hl">Power in the tent.</span></h2></div>
+      <p>It's not just a place to sleep. Tap the numbers to see what's built into a MY BUL setup.</p>
+    </div>
+
+    <div class="dia-row reveal" data-dia="roof">
+      <figure class="dia"><img src="img/feat-roof.webp" alt="MY BUL hard-shell rooftop tent with solar panels on the roof" loading="lazy"><span class="dia-tag">Fig. 01 · The roof</span></figure>
+      <ol class="legend"></ol>
+    </div>
+
+    <div class="dia-pair">
+      <div class="dia-row tall reveal" data-dia="power">
+        <figure class="dia"><img src="img/kit-power.webp" alt="Power panel inside the tent: switch, voltage display, USB ports and 12V socket" loading="lazy"><span class="dia-tag">Fig. 02 · Power panel</span></figure>
+        <ol class="legend"></ol>
+      </div>
+      <div class="dia-row tall rev reveal" data-dia="inside">
+        <figure class="dia"><img src="img/kit-inside.webp" alt="Inside the rooftop tent: quilted lining, LED strip light, mesh windows and mattress" loading="lazy"><span class="dia-tag">Fig. 03 · Inside</span></figure>
+        <ol class="legend"></ol>
+      </div>
     </div>
   </div>
 </section>
@@ -440,7 +486,7 @@ form{border-radius:6px;border:1px dashed #d8c49c44;background:#d8c49c08}
     <div class="big" aria-hidden="true">MY BUL</div>
     <div class="foot">
       <a href="#top" class="brand"><img src="img/logo-white.png" alt="" width="64" height="64" style="width:64px;height:64px"><span>© <span id="yr"></span> MY BUL Overlanding Adventures</span></a>
-      <nav><a href="#about">About</a><a href="#setups">Setups</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+      <nav><a href="#about">About</a><a href="#setups">Setups</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
     </div>
   </div>
 </footer>
@@ -485,6 +531,38 @@ document.getElementById("bookForm").onsubmit=e=>{
   if(!CONTACT.whatsapp){alert("WhatsApp number not set yet. Add it in the CONTACT block.");return}
   window.open(wa(msg),"_blank","noopener");
 };
+
+/* feature diagrams */
+const DIA={
+  roof:[
+    [72,40,"Solar panels","Panels across the hard-shell roof soak up the sun while you're parked at camp."],
+    [56,33,"Solar plug","Plug-in connector on the roof to hook the panels up."],
+    [40,13,"Hard-shell roof","Pops up in minutes and keeps the rain and dust off."],
+    [36,62,"Big door & windows","Roll-up door and windows for airflow and a view of the bush."],
+    [30,90,"Ladder","Sturdy ladder up to the tent, packed with the setup."]],
+  power:[
+    [33,17,"On / off switch","One switch for the whole panel, with a blue light so you can find it at night."],
+    [33,38,"Volt display + fast-charge USB","See the battery voltage at a glance, and fast-charge a phone."],
+    [30,59,"Dual USB","Two 5V 2.1A ports for phones, torches and speakers."],
+    [26,85,"12V socket","Plug in 12V camping gear like lights or a pump."]],
+  inside:[
+    [50,14,"Quilted lining","Padded, quilted roof lining. Feels more cabin than tent."],
+    [50,41,"LED strip light","Warm LED light strip around the roof for reading and packing up."],
+    [18,63,"Mesh windows","Let the breeze in, keep the mozzies out."],
+    [62,94,"Mattress","Built-in mattress, so there's no pumping up a blow-up bed."]]
+};
+document.querySelectorAll("[data-dia]").forEach(row=>{
+  const items=DIA[row.dataset.dia],fig=row.querySelector(".dia"),ol=row.querySelector(".legend");
+  const lab=document.createElement("span");lab.className="pin-label";fig.appendChild(lab);
+  const pins=[],lis=[];
+  items.forEach(([x,y,t,d],i)=>{
+    const p=document.createElement("button");p.className="pin";p.textContent=i+1;p.style.left=x+"%";p.style.top=y+"%";p.setAttribute("aria-label",t);fig.appendChild(p);pins.push(p);
+    const li=document.createElement("li");li.innerHTML=`<span class="n">${i+1}</span><div><b>${t}</b><small>${d}</small></div>`;ol.appendChild(li);lis.push(li);
+    const act=()=>{pins.forEach((q,k)=>q.classList.toggle("on",k===i));lis.forEach((q,k)=>q.classList.toggle("on",k===i));
+      lab.textContent=t;lab.style.left=x+"%";lab.style.top=y+"%";lab.classList.toggle("left",x>55);lab.classList.add("show")};
+    p.addEventListener("click",act);li.addEventListener("click",act);li.addEventListener("mouseenter",act);p.addEventListener("mouseenter",act);
+  });
+});
 </script>
 </body>
 </html>
